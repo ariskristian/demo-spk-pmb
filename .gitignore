@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+.vscode/
+.idea/
+.DS_Store
+
+*.log
+*.tmp
+
+spk-pmb-project.zip
+spk-pmb-stage2.zip
+

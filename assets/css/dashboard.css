@@ -1534,3 +1534,38 @@ tbody tr:hover {
 #home-student-table td:nth-child(8) {
     min-width: 180px !important;
 }
+
+/* RESPONSIVE TABLE KHUSUS HALAMAN KRITERIA */
+.kriteria-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.kriteria-table {
+    min-width: 700px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.kriteria-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+}
+
+.kriteria-actions .inline-form {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.kriteria-actions a,
+.kriteria-actions button {
+    flex-shrink: 0;
+}

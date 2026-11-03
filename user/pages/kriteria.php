@@ -131,8 +131,8 @@ require __DIR__ . '/../includes/page_header.php';
         </form>
     </div>
 
-    <div class="table-responsive">
-        <table>
+    <div class="table-responsive kriteria-table-responsive">
+        <table class="kriteria-table">
             <thead>
                 <tr>
                     <th>No</th>
@@ -158,17 +158,18 @@ require __DIR__ . '/../includes/page_header.php';
                             <td><?= e(ucfirst($k['atribut'])) ?></td>
 
                             <td>
-                                <a class="btn-small btn-sub"
-                                    href="index.php?page=Subkriteria&id=<?= urlencode($k['kode_kriteria']); ?>">
-                                    Sub Kriteria
-                                </a>
+                                <div class="kriteria-actions">
+                                    <a class="btn-small btn-sub"
+                                        href="index.php?page=Subkriteria&id=<?= urlencode($k['kode_kriteria']); ?>">
+                                        Sub Kriteria
+                                    </a>
 
-                                <a class="btn-small btn-edit"
-                                    href="index.php?page=TambahKriteria&id=<?= (int) $k['id_kriteria']; ?>">
-                                    Update
-                                </a>
+                                    <a class="btn-small btn-edit"
+                                        href="index.php?page=TambahKriteria&id=<?= (int) $k['id_kriteria']; ?>">
+                                        Update
+                                    </a>
 
-                                <form method="POST" class="inline-form"
+                                    <form method="POST" class="inline-form"
                                     onsubmit="return confirm('Yakin ingin menghapus kriteria ini?')">
 
                                     <input type="hidden" name="csrf_token"
@@ -183,8 +184,9 @@ require __DIR__ . '/../includes/page_header.php';
                                     <button type="submit"
                                         class="btn-small btn-delete">
                                         Delete
-                                    </button>
-                                </form>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

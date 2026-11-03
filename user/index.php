@@ -34,6 +34,29 @@ if (!array_key_exists($page, $pageTitles)) {
 
 $pageTitle = $pageTitles[$page];
 
+// Pemeriksaan hak akses
+$isAdmin = ($user['role'] === 'admin');
+
+// Halaman yang hanya boleh dibuka admin
+$adminOnlyPages = [
+    'TambahKriteria',
+    'TambahSubk',
+    'TambahMahasiswa',
+    'DataUser'
+];
+
+// Blokir halaman khusus admin untuk dosen
+if (!$isAdmin && in_array($page, $adminOnlyPages, true)) {
+    http_response_code(403);
+    exit('Akses ditolak. Halaman ini hanya dapat diakses oleh Admin.');
+}
+
+// Blokir seluruh permintaan perubahan data dari dosen
+if (!$isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    http_response_code(403);
+    exit('Akses ditolak. Akun Dosen hanya memiliki izin melihat data.');
+}
+
 // Mengambil periode seleksi aktif
 $activePeriod = $pdo->query(
     "SELECT id_periode, nama_periode, tahun, kuota
@@ -167,13 +190,13 @@ $mahasiswaList = $stmt->fetchAll();
             <ul class="dropdown-menu">
 
                 <li class="dropdown-heading">Master Data</li>
-
-                <li>
-                    <a href="index.php?page=DataUser">
-                        Data User
-                    </a>
-                </li>
-
+                <?php if ($isAdmin): ?>
+                    <li>
+                        <a href="index.php?page=DataUser">
+                            Data User
+                        </a>
+                    </li>
+                <?php endif; ?>
                 <li>
                     <a href="index.php?page=Kriteria">
                         Data Kriteria
@@ -249,7 +272,7 @@ $mahasiswaList = $stmt->fetchAll();
 
         <div class="user-info">
             <strong><?= e($user['nama_lengkap']) ?></strong>
-            <span><?= e(ucfirst($user['role'])) ?></span>
+            <span><?= $isAdmin ? 'Admin' : 'User' ?></span>
         </div>
 
         <form action="../actions/logout.php" method="POST">

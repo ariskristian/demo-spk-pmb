@@ -1177,50 +1177,6 @@ tbody tr:hover {
         align-items: center;
     }
 }
-/* COMPACT TABLE: KRITERIA DAN SUBKRITERIA */
-
-/* Kriteria */
-.main-content:has(a[href*="TambahKriteria"]) table {
-    width: auto;
-    min-width: 0;
-    table-layout: auto;
-}
-
-.main-content:has(a[href*="TambahKriteria"]) th,
-.main-content:has(a[href*="TambahKriteria"]) td {
-    padding: 10px 14px;
-    white-space: nowrap;
-}
-
-/* Subkriteria */
-.main-content:has(a[href*="TambahSubk"]) table {
-    width: auto;
-    min-width: 0;
-    table-layout: auto;
-}
-
-.main-content:has(a[href*="TambahSubk"]) th,
-.main-content:has(a[href*="TambahSubk"]) td {
-    padding: 10px 14px;
-    white-space: nowrap;
-}
-
-/* Kolom nama tetap fleksibel */
-.main-content:has(a[href*="TambahKriteria"]) th:nth-child(2),
-.main-content:has(a[href*="TambahKriteria"]) td:nth-child(2),
-.main-content:has(a[href*="TambahSubk"]) th:nth-child(2),
-.main-content:has(a[href*="TambahSubk"]) td:nth-child(2) {
-    min-width: 130px;
-}
-
-/* Kolom aksi tidak terpotong */
-.main-content:has(a[href*="TambahKriteria"]) td:last-child,
-.main-content:has(a[href*="TambahSubk"]) td:last-child {
-    white-space: nowrap;
-}
-
-
-
 /* Tabel hasil TOPSIS */
 .topsis-table {
     width: 100%;
@@ -1535,37 +1491,110 @@ tbody tr:hover {
     min-width: 180px !important;
 }
 
-/* RESPONSIVE TABLE KHUSUS HALAMAN KRITERIA */
-.kriteria-table-responsive {
+
+
+/* RESPONSIVE TABLE KRITERIA DAN SUB KRITERIA
+   Mengikuti format tabel Data Mahasiswa
+*/
+
+.kriteria-table-responsive,
+.subkriteria-table-responsive {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
-    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
 }
 
-.kriteria-table {
-    min-width: 700px;
+.kriteria-table-responsive table,
+.subkriteria-table-responsive table {
     width: 100%;
-    white-space: nowrap;
+    table-layout: fixed;
+    border-collapse: collapse;
 }
 
-.kriteria-actions {
+.kriteria-table-responsive th,
+.kriteria-table-responsive td,
+.subkriteria-table-responsive th,
+.subkriteria-table-responsive td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
+}
+
+/* Lebar kolom Kriteria */
+.kriteria-table-responsive th:nth-child(1),
+.kriteria-table-responsive td:nth-child(1) {
+    width: 7%;
+}
+
+.kriteria-table-responsive th:nth-child(2),
+.kriteria-table-responsive td:nth-child(2) {
+    width: 30%;
+}
+
+.kriteria-table-responsive th:nth-child(3),
+.kriteria-table-responsive td:nth-child(3) {
+    width: 12%;
+}
+
+.kriteria-table-responsive th:nth-child(4),
+.kriteria-table-responsive td:nth-child(4) {
+    width: 20%;
+}
+
+.kriteria-table-responsive th:nth-child(5),
+.kriteria-table-responsive td:nth-child(5) {
+    width: 31%;
+}
+
+/* Lebar kolom Sub Kriteria */
+.subkriteria-table-responsive th:nth-child(1),
+.subkriteria-table-responsive td:nth-child(1) {
+    width: 7%;
+}
+
+.subkriteria-table-responsive th:nth-child(2),
+.subkriteria-table-responsive td:nth-child(2) {
+    width: 29%;
+}
+
+.subkriteria-table-responsive th:nth-child(3),
+.subkriteria-table-responsive td:nth-child(3) {
+    width: 25%;
+}
+
+.subkriteria-table-responsive th:nth-child(4),
+.subkriteria-table-responsive td:nth-child(4) {
+    width: 12%;
+}
+
+.subkriteria-table-responsive th:nth-child(5),
+.subkriteria-table-responsive td:nth-child(5) {
+    width: 27%;
+}
+
+/* Tombol aksi tetap sejajar */
+.kriteria-actions,
+.subkriteria-actions {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 6px;
-    width: max-content;
+    gap: 5px;
+    white-space: nowrap;
 }
 
-.kriteria-actions .inline-form {
+.kriteria-actions .inline-form,
+.subkriteria-actions .inline-form {
     display: inline-flex;
     flex-shrink: 0;
     margin: 0;
 }
 
 .kriteria-actions a,
-.kriteria-actions button {
+.kriteria-actions button,
+.subkriteria-actions a,
+.subkriteria-actions button {
     flex-shrink: 0;
 }

@@ -177,7 +177,7 @@ require __DIR__ . '/../includes/page_header.php';
 
     </div>
 
-    <div class="table-responsive">
+    <div class="table-responsive subkriteria-table-responsive">
         <table>
             <thead>
                 <tr>
@@ -203,8 +203,9 @@ require __DIR__ . '/../includes/page_header.php';
                             <td><?= e((string) $s['nilai']); ?></td>
 
                             <td>
-                                <a class="btn-small btn-edit"
-                                   href="index.php?page=TambahSubk&id=<?= urlencode($kodeKriteria); ?>&sub_id=<?= (int) $s['id_subkriteria']; ?>">
+                                <div class="subkriteria-actions">
+                                    <a class="btn-small btn-edit"
+                                       href="index.php?page=TambahSubk&id=<?= urlencode($kodeKriteria); ?>&sub_id=<?= (int) $s['id_subkriteria']; ?>">
                                     Update
                                 </a>
 
@@ -226,6 +227,7 @@ require __DIR__ . '/../includes/page_header.php';
                                         Hapus
                                     </button>
                                 </form>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

@@ -427,16 +427,17 @@ if ($periodId > 0) {
             <h3>Perhitungan Probabilitas Naive Bayes</h3>
             <p>Rincian perkalian evidence dan probabilitas posterior untuk setiap mahasiswa.</p>
         </div>
-
-        <button
-                type="submit"
-                form="nb-calculation-form"
-                class="btn-primary nb-calculation-button"
-                <?= (!$validJumlahKriteria || !$validBobot || !$validData || !$validPrior) ? 'disabled' : '' ?>
-                onclick="return confirm('Hitung ulang Naive Bayes untuk periode aktif? Hasil NB sebelumnya akan diganti.');"
-            >
-                Hitung Naive Bayes
+        <?php if ($isAdmin): ?>
+            <button
+                    type="submit"
+                    form="nb-calculation-form"
+                    class="btn-primary nb-calculation-button"
+                    <?= (!$validJumlahKriteria || !$validBobot || !$validData || !$validPrior) ? 'disabled' : '' ?>
+                    onclick="return confirm('Hitung ulang Naive Bayes untuk periode aktif? Hasil NB sebelumnya akan diganti.');"
+                >
+                    Hitung Naive Bayes
             </button>
+        <?php endif; ?>
     </div>
 
     <div class="table-responsive">

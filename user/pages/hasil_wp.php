@@ -418,15 +418,16 @@ if ($activePeriod) {
                 <h3>Hasil Perankingan WP</h3>
                 <p>Nilai vektor S dan preferensi relatif V setiap mahasiswa.</p>
             </div>
-
-            <button
-                type="submit"
-                form="wp-calculation-form"
-                class="btn-primary wp-calculation-button"
-                onclick="return confirm('Hitung dan simpan hasil WP untuk periode aktif?')"
-            >
-                Hitung WP
-            </button>
+            <?php if ($isAdmin): ?>
+                <button
+                    type="submit"
+                    form="wp-calculation-form"
+                    class="btn-primary wp-calculation-button"
+                    onclick="return confirm('Hitung dan simpan hasil WP untuk periode aktif?')"
+                >
+                    Hitung WP
+                </button>
+            <?php endif; ?>
         </div>
         <div class="table-responsive">
             <table class="wp-table">

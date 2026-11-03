@@ -523,15 +523,16 @@ if ($activePeriod) {
                 <h3>Jarak Solusi Ideal dan Nilai Preferensi</h3>
                 <p>Nilai preferensi digunakan sebagai dasar perangkingan TOPSIS.</p>
             </div>
-
-            <button
-                type="submit"
-                form="topsis-calculation-form"
-                class="btn-primary topsis-calculation-button"
-                onclick="return confirm('Hitung dan simpan hasil TOPSIS untuk periode aktif?')"
-            >
-                Hitung TOPSIS
-            </button>
+            <?php if ($isAdmin): ?>
+                <button
+                    type="submit"
+                    form="topsis-calculation-form"
+                    class="btn-primary topsis-calculation-button"
+                    onclick="return confirm('Hitung dan simpan hasil TOPSIS untuk periode aktif?')"
+                >
+                    Hitung TOPSIS
+                </button>
+            <?php endif; ?>
         </div>
         <div class="table-responsive">
             <table class="topsis-table">

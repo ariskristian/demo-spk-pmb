@@ -451,20 +451,21 @@ if ($activePeriod) {
             <h3>Rincian Perhitungan SMART</h3>
             <p>Perhitungan nilai utility terbobot untuk setiap mahasiswa.</p>
         </div>
+        <?php if ($isAdmin): ?>
+            <form method="POST" class="smart-action">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="aksi" value="hitung_smart">
 
-        <form method="POST" class="smart-action">
-            <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-            <input type="hidden" name="aksi" value="hitung_smart">
-
-            <button
-                type="submit"
-                class="btn-primary"
-                <?= (!$validKriteria || !$validData || !$activePeriod) ? 'disabled' : '' ?>
-                onclick="return confirm('Hitung dan simpan hasil SMART untuk periode aktif? Hasil SMART sebelumnya akan diganti.')"
-            >
-                Hitung SMART
-            </button>
-        </form>
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    <?= (!$validKriteria || !$validData || !$activePeriod) ? 'disabled' : '' ?>
+                    onclick="return confirm('Hitung dan simpan hasil SMART untuk periode aktif? Hasil SMART sebelumnya akan diganti.')"
+                >
+                    Hitung SMART
+                </button>
+            </form>
+        <?php endif; ?>
     </div>
 
     <div class="table-responsive">

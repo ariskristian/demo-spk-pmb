@@ -456,15 +456,16 @@ if ($activePeriod) {
             <h3>Matriks Normalisasi Terbobot</h3>
             <p>Hasil perkalian normalisasi dengan bobot kriteria.</p>
         </div>
-
-        <button
-            type="submit"
-            form="saw-calculation-form"
-            class="btn-primary saw-calculation-button"
-            onclick="return confirm('Simpan hasil perhitungan SAW ke database?')"
-        >
-            Hitung SAW
-        </button>
+        <?php if ($isAdmin): ?>
+            <button
+                type="submit"
+                form="saw-calculation-form"
+                class="btn-primary saw-calculation-button"
+                onclick="return confirm('Simpan hasil perhitungan SAW ke database?')"
+            >
+                Hitung SAW
+            </button>
+        <?php endif; ?>
     </div>
     <div class="table-responsive">
         <table class="saw-table">
